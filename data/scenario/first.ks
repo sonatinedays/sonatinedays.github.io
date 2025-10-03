@@ -23,6 +23,8 @@
 [chara_face name="tanumi" face="first" storage="tanumi_first.png"]
 [chara_mod name="tanumi" face="first"]
 
+[chara_face name="ponta" face="xmas" storage="Ponta_xmas.png"]
+
 
 ; ゲーム開始
 *start
@@ -325,7 +327,7 @@ f.tanuyo_love += 1;
 [cm]
 [chara_hide name="tanuko"]
 [chara_hide name="tanumi"]
-元気なけなげな私でしょ！！[l][r][cm]
+元気でけなげな私でしょ！！[l][r][cm]
 [chara_hide name="tanuyo"]
 [jump target="*tanuyo_event2"]
 
@@ -520,7 +522,7 @@ f.tanuyo_love += 1;
 [chara_show name="tanuyo"]
 【たぬ代】[r]
 でしょ！なかなかセンスいいでしょ？[l][r][cm]
-【たぬ代】[r]
+【ポンタ】[r]
 うん！最高！[l][r][cm]
 [jump target="*tanuyo_event6"]
 
@@ -602,7 +604,7 @@ f.tanuyo_love += 1;
 
 *tanuyo_fainal_check
 4月、決断の季節ー[l][r]
-たぬ子はポンタをたぬ樹に呼び出した。[l][r][cm]
+たぬ代はポンタをたぬ樹に呼び出した。[l][r][cm]
 [iscript]
 if (f.tanuyo_love >= 10){
     TYRANO.kag.ftag.startTag("jump",{target:"*tanuyo_happy_end"});
@@ -1241,7 +1243,7 @@ f.tanumi_love += 1;
 [chara_show name="tanumi"]
 【たぬ美】[r]
 ポンタ君、食べて！[l][r][cm]
-[chara_face name="ponta" face="xmas" storage="ponta_xmas.png"]
+[chara_face name="ponta" face="xmas" storage="Ponta_xmas.png"]
 [chara_mod name="ponta" face="xmas"]
 [chara_show name="ponta"]
 もぐもぐ、、、うまい！[l][r][cm]
@@ -1435,6 +1437,12 @@ f.tanumi_love += 1;
 [jump target="*grandend"]
 
 *grandend
+[iscript]
+  // 好感度初期化
+  f.tanuyo_love = 0;
+  f.tanuko_love = 0;
+  f.tanumi_love = 0;
+[endscript]
 [chara_hide name="ponta"]
 [chara_hide name="tanumi"]
 [chara_hide name="tanuyo"]
